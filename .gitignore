@@ -1,0 +1,14 @@
+# Never commit sessions or credentials
+auth/
+session/
+*.session
+store.json
+config.json
+.env
+.env.*
+node_modules/
+venv/
+__pycache__/
+*.log
+*.pid
+status.json

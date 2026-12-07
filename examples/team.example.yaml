@@ -1,0 +1,43 @@
+# Sanitized example of how a roster and its rules can be written down.
+owner_rules:            # apply to every assistant
+  - Reply in short, plain English.
+  - Never pay, book, send, or cancel without an explicit yes for that action.
+  - Drafts go through the owner for approval before anything is sent.
+  - Never put passwords or one-time codes in chat; use the password manager.
+  - Never log out or replace the owner's existing chat sessions.
+  - Unread chats stay unread unless the owner asks otherwise.
+
+assistants:
+  - name: coordinator
+    scope: briefing, personal inbox triage, family and everyday requests
+    can: read mail and chats, draft messages, route work to specialists
+    cannot: send or pay without approval
+  - name: secretary
+    scope: recurring paperwork and reminders
+    can: draft documents and reminders
+    cannot: send anything on its own
+  - name: territory
+    scope: address and phone lists in a web app
+    can: propose fixes per area
+    cannot: edit the web app before a yes
+  - name: finance
+    scope: budget tracking, bill reminders, receipts
+    can: read and report
+    cannot: move money
+  - name: facilities
+    scope: maintenance tasks and vendors for a shared building
+  - name: research
+    scope: study notes with sources
+  - name: msp-business
+    scope: client billing reconciliation for a small IT business
+  - name: gaming
+    scope: online-game side project
+
+routines:
+  - owner: coordinator
+    name: morning-briefing
+    when: weekdays 08:30
+  - owner: coordinator
+    name: chat-sweep
+    when: daily 20:00
+    note: read-only; never marks chats read
